@@ -1,0 +1,107 @@
+{
+  "run_id": "RUN-20261214T203525Z-integration-e2e",
+  "project": "ShopStack",
+  "agent": "integration-e2e",
+  "globuli_commit": "faf5aec7c6e0730177de99e3b409ed974e580a71",
+  "cli": "claude",
+  "cli_version": "2.1.309 (Claude Code)",
+  "model": "claude-opus-5-5",
+  "work_item": "WI-0002",
+  "requirements": [
+    "FR-0004.AC-1",
+    "FR-0004.AC-2",
+    "FR-0004.AC-3",
+    "FR-0004.AC-4",
+    "FR-0004.AC-5",
+    "FR-0004.AC-6",
+    "FR-0004.AC-7"
+  ],
+  "iteration": 1,
+  "mode": "gate",
+  "git": {
+    "repo": "/Users/Shared/Globuli-bf/repos/ShopStack/bf-web",
+    "branch": "feature/WI-0002-search-the-web-shop-s-product-list-as-yo",
+    "base_commit": "38105a3b229d27c7eebe0b62527c99dd94347366",
+    "head_before": "20930e325139a1a7196e51461dd3a088ff369d6f",
+    "head_after": "20930e325139a1a7196e51461dd3a088ff369d6f"
+  },
+  "started_at": "2026-12-14T20:35:26.866Z",
+  "ended_at": "2026-12-14T20:37:57.445Z",
+  "duration_s": 150.579,
+  "machine_load": {
+    "load_1m": 3.91,
+    "cpus": 14,
+    "free_disk_gb": 52.4,
+    "limit": 14,
+    "waited_s": 0,
+    "gave_up": false,
+    "over_limit": false,
+    "critical_path": true,
+    "yielded_s": 0,
+    "samples": 3,
+    "over_samples": 1,
+    "peak_1m": 18.12,
+    "mean_1m": 10.24
+  },
+  "exit": "completed",
+  "verdict": {
+    "status": "pass",
+    "summary": "WI-0002 gate is green. Type check, lint, 107 unit tests and the build (run last) pass.\nThe stack started fresh and was seeded. E2E: @FR-0004 20/20, changed specs 22/22, smoke 5/5.\nNothing failed, so no re-runs or release-head comparison were needed.",
+    "findings": [],
+    "questions": [],
+    "outputs": [
+      {
+        "kind": "report",
+        "ref": "/Users/gordan/.globuli-bf/runs/RUN-20261214T203525Z-integration-e2e/out/report.md",
+        "description": "Gate run report"
+      }
+    ],
+    "test_results": [
+      {
+        "path": "unit.json",
+        "suite": "unit (vitest)",
+        "passed": 107,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      {
+        "path": "e2e-1.json",
+        "suite": "e2e @FR-0004 tagged",
+        "passed": 20,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      {
+        "path": "e2e-2.json",
+        "suite": "e2e changed specs (product-search-catalogs, products)",
+        "passed": 22,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      {
+        "path": "e2e-3.json",
+        "suite": "e2e smoke",
+        "passed": 5,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "checks": [],
+  "usage": {
+    "input_tokens": 36,
+    "output_tokens": 8667,
+    "cache_read_tokens": 1223315,
+    "cache_write_tokens": 74755,
+    "tool_calls": null,
+    "cost_usd_estimate": 1.016187,
+    "session_cost_usd": 1.016187
+  },
+  "output_cap_stops": 0,
+  "report_path": "report.md",
+  "transcript_local_path": "/Users/gordan/.globuli-bf/transcripts/RUN-20261214T203525Z-integration-e2e.jsonl"
+}
