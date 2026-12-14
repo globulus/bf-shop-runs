@@ -1,0 +1,71 @@
+{
+  "run_id": "RUN-20261214T160747Z-feature-qa",
+  "project": "ShopStack",
+  "agent": "feature-qa",
+  "globuli_commit": "215bffcc71d39b2d2d64d75e4921bd12f3aa6a8d",
+  "cli": "claude",
+  "cli_version": "2.1.309 (Claude Code)",
+  "model": "claude-opus-5-5",
+  "work_item": "WI-0001",
+  "requirements": [
+    "FR-0004.AC-5"
+  ],
+  "iteration": 1,
+  "mode": "acceptance",
+  "git": {
+    "repo": "/Users/Shared/Globuli-bf/repos/ShopStack/bf-catalog-service",
+    "branch": "feature/WI-0001-catalog-service-lists-products-in-one-st",
+    "base_commit": "4c4319e1e9a74fa3c1d1e00a513eca879d559438",
+    "head_before": "aa77602aa0d6f21d51bdb11e84041d0f7c2ee4b2",
+    "head_after": "aa77602aa0d6f21d51bdb11e84041d0f7c2ee4b2"
+  },
+  "started_at": "2026-12-14T16:07:50.004Z",
+  "ended_at": "2026-12-14T16:10:27.490Z",
+  "duration_s": 157.486,
+  "machine_load": {
+    "load_1m": 2.98,
+    "cpus": 14,
+    "free_disk_gb": 58.1,
+    "limit": 14,
+    "waited_s": 0,
+    "gave_up": false,
+    "over_limit": false,
+    "critical_path": true,
+    "yielded_s": 0,
+    "samples": 3,
+    "over_samples": 0,
+    "peak_1m": 3.53,
+    "mean_1m": 3.06
+  },
+  "exit": "usage_limit",
+  "exit_detail": "usage-limit",
+  "verdict_criteria": [
+    {
+      "ref": "FR-0004.AC-5",
+      "scope": "part",
+      "covering": [
+        "WI-0002"
+      ]
+    }
+  ],
+  "open_items": [
+    "WI-0002"
+  ],
+  "checks": [],
+  "usage_limit": {
+    "message": "You've hit your individual spend limit · ask your admin to raise it at https://claude.ai/admin-settings/usage · your session limit resets 9:10pm (Europe/Zagreb)",
+    "reset_at": "2026-12-14T20:10:00.000Z"
+  },
+  "usage": {
+    "input_tokens": 52,
+    "output_tokens": 12232,
+    "cache_read_tokens": 1995719,
+    "cache_write_tokens": 104778,
+    "tool_calls": null,
+    "cost_usd_estimate": 1.4822157999999999,
+    "session_cost_usd": 1.4822157999999999
+  },
+  "output_cap_stops": 0,
+  "report_path": "report.md",
+  "transcript_local_path": "/Users/gordan/.globuli-bf/transcripts/RUN-20261214T160747Z-feature-qa.jsonl"
+}
