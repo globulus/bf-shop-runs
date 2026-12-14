@@ -1,0 +1,59 @@
+{
+  "run_id": "RUN-20261214T210723Z-reviewer-correctness",
+  "project": "ShopStack",
+  "agent": "reviewer-correctness",
+  "globuli_commit": "c5b8aea20fb55168fd58c47baa64641480e6c56a",
+  "cli": "claude",
+  "cli_version": "2.1.309 (Claude Code)",
+  "model": "claude-opus-5-5",
+  "work_item": "WI-0003",
+  "requirements": [
+    "FR-0007.AC-1",
+    "FR-0007.AC-2",
+    "FR-0007.AC-3",
+    "FR-0007.AC-4",
+    "FR-0007.AC-5",
+    "FR-0007.AC-6",
+    "FR-0007.AC-7"
+  ],
+  "iteration": 1,
+  "mode": "review",
+  "git": {
+    "repo": "/Users/Shared/Globuli-bf/repos/ShopStack/bf-web",
+    "branch": "feature/WI-0003-brew-calculator-page-in-the-web-shop",
+    "base_commit": "24d2c051f030357d2b57cfb7e527deea79324eeb",
+    "head_before": "b3849b3c6483bb07ae35f24d4d2d2702d0612968",
+    "head_after": "b3849b3c6483bb07ae35f24d4d2d2702d0612968"
+  },
+  "started_at": "2026-12-14T21:07:23.195Z",
+  "ended_at": "2026-12-14T21:07:41.572Z",
+  "duration_s": 18.377,
+  "machine_load": {
+    "load_1m": 3.64,
+    "cpus": 14,
+    "free_disk_gb": 50.9,
+    "samples": 1,
+    "over_samples": 0,
+    "peak_1m": 3.64,
+    "mean_1m": 3.64
+  },
+  "exit": "usage_limit",
+  "exit_detail": "usage-limit",
+  "checks": [],
+  "usage_limit": {
+    "message": "You've hit your individual spend limit · ask your admin to raise it at https://claude.ai/admin-settings/usage · your session limit resets 2:10am (Europe/Zagreb)",
+    "reset_at": "2026-12-15T01:10:00.000Z"
+  },
+  "usage": {
+    "input_tokens": 10,
+    "output_tokens": 1836,
+    "cache_read_tokens": 195340,
+    "cache_write_tokens": 53063,
+    "tool_calls": null,
+    "cost_usd_estimate": 0.5003320000000001,
+    "session_cost_usd": 0.5003320000000001
+  },
+  "output_cap_stops": 0,
+  "report_path": "report.md",
+  "transcript_local_path": "/Users/gordan/.globuli-bf/transcripts/RUN-20261214T210723Z-reviewer-correctness.jsonl"
+}
