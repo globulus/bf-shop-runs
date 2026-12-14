@@ -1,0 +1,97 @@
+{
+  "run_id": "RUN-20261214T201542Z-coder",
+  "project": "ShopStack",
+  "agent": "coder",
+  "globuli_commit": "faf5aec7c6e0730177de99e3b409ed974e580a71",
+  "cli": "claude",
+  "cli_version": "2.1.309 (Claude Code)",
+  "model": "claude-opus-5-5",
+  "work_item": "WI-0002",
+  "requirements": [
+    "FR-0004.AC-1",
+    "FR-0004.AC-2",
+    "FR-0004.AC-3",
+    "FR-0004.AC-4",
+    "FR-0004.AC-5",
+    "FR-0004.AC-6",
+    "FR-0004.AC-7"
+  ],
+  "iteration": 1,
+  "mode": "first",
+  "git": {
+    "repo": "/Users/Shared/Globuli-bf/repos/ShopStack/bf-web",
+    "branch": "feature/WI-0002-search-the-web-shop-s-product-list-as-yo",
+    "base_commit": "38105a3b229d27c7eebe0b62527c99dd94347366",
+    "head_before": "a5d770e81aaffc6af70b7d6da0b7b780e628f929",
+    "head_after": "132266dd402aac5cd649130f0c69e7518e047376"
+  },
+  "started_at": "2026-12-14T20:15:43.140Z",
+  "ended_at": "2026-12-14T20:20:15.503Z",
+  "duration_s": 272.363,
+  "machine_load": {
+    "load_1m": 22.06,
+    "cpus": 14,
+    "free_disk_gb": 52.4,
+    "samples": 5,
+    "over_samples": 2,
+    "peak_1m": 22.06,
+    "mean_1m": 11.94
+  },
+  "exit": "completed",
+  "verdict": {
+    "status": "pass",
+    "summary": "WI-0002 is implemented and lint, build and the folder tests pass (107). But permission was denied when writing report.md to the out/ path, so no report file exists. Commits: failing tests, then loader (loadCatalog.ts: paging, id dedup, 2,000 cap), then page (500 ms count line, categories notice, blur on submit, Approach-4 texts) and CSS (spike phone layout removed). Matcher example rows passed on the spike's code, kept as is. For Feature QA: e2e/products.spec.ts:17 still uses the old 'Name or SKU' placeholder. E2E not run: no stack.",
+    "findings": [],
+    "questions": [],
+    "outputs": [
+      {
+        "kind": "file",
+        "ref": "src/lib/loadCatalog.ts",
+        "description": "New catalog loader: pages of 200, up to 10, keeps the first copy of each id, returns {products,total} or {error}"
+      },
+      {
+        "kind": "test",
+        "ref": "src/lib/loadCatalog.test.ts",
+        "description": "AC-5 loader tests: 437 products over 3 pages, shared name at the page boundary, insertion after page 0, 2,500 capped, page errors, rejection"
+      },
+      {
+        "kind": "test",
+        "ref": "src/lib/productSearch.test.ts",
+        "description": "FR-0004 example tables (AC-2, AC-3, AC-4) as it.each rows, plus a two-word ranking case"
+      },
+      {
+        "kind": "file",
+        "ref": "src/pages/ProductListPage.tsx",
+        "description": "Page finished: settled count line, categories-failed notice, blur on submit, Approach-4 texts, cap notice; spike's table roles and phone classes removed"
+      },
+      {
+        "kind": "test",
+        "ref": "src/pages/ProductListPage.test.tsx",
+        "description": "Page tests with fake timers; new tests for the settle delay, thousands separator, categories failure, Search/Enter blur, clear, duplicate ids"
+      },
+      {
+        "kind": "file",
+        "ref": "src/index.css",
+        "description": "Only .search-status and .product-description kept from the spike"
+      },
+      {
+        "kind": "branch",
+        "ref": "feature/WI-0002-search-the-web-shop-s-product-list-as-yo",
+        "description": "3 commits: test(products) failing tests, then feat(products) loader, then feat(products) page"
+      }
+    ]
+  },
+  "checks": [],
+  "usage": {
+    "input_tokens": 52,
+    "output_tokens": 32405,
+    "cache_read_tokens": 2252983,
+    "cache_write_tokens": 112976,
+    "tool_calls": null,
+    "cost_usd_estimate": 2.0027125999999997,
+    "session_cost_usd": 2.0027125999999997
+  },
+  "output_cap_stops": 0,
+  "report_path": "report.md",
+  "transcript_local_path": "/Users/gordan/.globuli-bf/transcripts/RUN-20261214T201542Z-coder.jsonl"
+}
