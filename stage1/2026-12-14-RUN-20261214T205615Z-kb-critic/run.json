@@ -1,0 +1,108 @@
+{
+  "run_id": "RUN-20261214T205615Z-kb-critic",
+  "project": "ShopStack",
+  "agent": "kb-critic",
+  "globuli_commit": "c5b8aea20fb55168fd58c47baa64641480e6c56a",
+  "cli": "claude",
+  "cli_version": "2.1.309 (Claude Code)",
+  "model": "claude-opus-5-5",
+  "work_item": null,
+  "requirements": [],
+  "iteration": 1,
+  "mode": "critique",
+  "git": {
+    "repo": "/Users/Shared/Globuli-bf/repos/ShopStack/bf-shop-knowledge",
+    "branch": "notes/20261214-spk-0005-brew-calculator",
+    "base_commit": "ffeb24b6f16e8992a8d311c0910e491d784c9201",
+    "head_before": "ffeb24b6f16e8992a8d311c0910e491d784c9201",
+    "head_after": "ffeb24b6f16e8992a8d311c0910e491d784c9201"
+  },
+  "started_at": "2026-12-14T20:56:15.432Z",
+  "ended_at": "2026-12-14T20:58:24.739Z",
+  "duration_s": 129.307,
+  "machine_load": {
+    "load_1m": 2.78,
+    "cpus": 14,
+    "free_disk_gb": 51.9,
+    "samples": 3,
+    "over_samples": 0,
+    "peak_1m": 2.78,
+    "mean_1m": 2.54
+  },
+  "exit": "completed",
+  "verdict": {
+    "status": "fail",
+    "summary": "PR #13 reads the note correctly. Quotes match, every example row checks against DEC-0024/DEC-0026 and the prototype, every note item is carried, and the DEC defaults stand. One Medium gap: AC-7's phone check covers width only, not the amount field's keypad and iOS zoom, which the note says was never tried. Two Lows: no example tests water rounding a half up, and AC-3 says \"French press again\" though French press was never picked before. No questions filed, no status changed.",
+    "findings": [
+      {
+        "id": "F-01",
+        "severity": "medium",
+        "category": "ux",
+        "title": "FR-0007 AC-7 checks only width on a phone, not the amount field the note says was untried there",
+        "location": {
+          "file": "prd/requirements/FR-0007.md",
+          "line": 155,
+          "end_line": 167
+        },
+        "evidence": "Note line 117-118: \"Text input with `inputMode=\"numeric\"` was chosen over a number field (build.md, \"Decisions\"); on phones it was not tried.\" FR-0007 AC-7 Then: \"at 390 px the whole calculator fits the screen's width with no sideways scrolling\". No criterion or DEC names the field's keyboard or font size. For the product search field, DEC-0021 sets a 16 px minimum so iOS doesn't zoom.",
+        "failure_scenario": "A coder drops `inputMode` and leaves the field at the shop's default font size (under 16 px). On an iPhone, tapping the amount field opens a letter keyboard and Safari zooms the page in. AC-7 still passes because the page is 390 px wide when it loads. The customer has to switch keyboards and pinch out on every visit.",
+        "confidence": "medium",
+        "requirement_ref": "FR-0007.AC-7",
+        "suggested_fix": "The synthesizer decides a default, like DEC-0021, and adds it to AC-7: on a phone the amount field opens a numeric keypad and has a computed font size of at least 16 px, so focusing it doesn't zoom."
+      },
+      {
+        "id": "F-02",
+        "severity": "low",
+        "category": "spec-mismatch",
+        "title": "No example tests DEC-0024's half-up rounding for water to pour",
+        "location": {
+          "file": "prd/requirements/FR-0007.md",
+          "line": 178,
+          "end_line": 191
+        },
+        "evidence": "DEC-0024: \"each then rounded to the nearest whole gram, a half rounded up\". In the first table, only the coffee column has a half (63 → 4.5, 54 → 4.5). No row has a water value ending in .5. French press 57 ml gives coffee 4.75 → 5 g and water 66.5, which should show 67 g.",
+        "failure_scenario": "An implementation that rounds water half-to-even (for example through a formatting helper) shows French press 57 ml as 'Water to pour: 66 g'. It passes every row of the first table, which contradicts DEC-0024.",
+        "confidence": "medium",
+        "requirement_ref": "FR-0007.AC-2",
+        "suggested_fix": "Add a French press 57 row to the first table: coffee 4.75, water 66.5, shown 'Coffee: 5 g; Water to pour: 67 g (67 ml)'."
+      },
+      {
+        "id": "F-03",
+        "severity": "low",
+        "category": "spec-mismatch",
+        "title": "AC-3 says 'picking French press again' though French press was never picked",
+        "location": {
+          "file": "prd/requirements/FR-0007.md",
+          "line": 113,
+          "end_line": 119
+        },
+        "evidence": "AC-3 Given: \"`/brew` with Pour-over chosen\"; When: \"picks Espresso, then types each number of shots\"; Then: \"picking French press again puts 500 in the field\".",
+        "failure_scenario": "A tester reading AC-3 can't tell whether they are meant to pick French press before Espresso (to match \"again\") or go straight from Espresso to French press. Either way the check passes, but the wording points to a step that isn't there.",
+        "confidence": "high",
+        "requirement_ref": "FR-0007.AC-3",
+        "suggested_fix": "Write 'then picking French press puts 500 in the field'."
+      }
+    ],
+    "questions": [],
+    "outputs": [
+      {
+        "kind": "report",
+        "ref": "/Users/gordan/.globuli-bf/runs/RUN-20261214T205615Z-kb-critic/out/report.md",
+        "description": "kb-critic report for PR #13"
+      }
+    ]
+  },
+  "checks": [],
+  "usage": {
+    "input_tokens": 30,
+    "output_tokens": 13767,
+    "cache_read_tokens": 785701,
+    "cache_write_tokens": 64400,
+    "tool_calls": null,
+    "cost_usd_estimate": 0.9478002,
+    "session_cost_usd": 0.9478002
+  },
+  "output_cap_stops": 0,
+  "report_path": "report.md",
+  "transcript_local_path": "/Users/gordan/.globuli-bf/transcripts/RUN-20261214T205615Z-kb-critic.jsonl"
+}
