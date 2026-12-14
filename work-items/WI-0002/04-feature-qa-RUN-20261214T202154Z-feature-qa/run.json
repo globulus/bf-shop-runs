@@ -1,0 +1,560 @@
+{
+  "run_id": "RUN-20261214T202154Z-feature-qa",
+  "project": "ShopStack",
+  "agent": "feature-qa",
+  "globuli_commit": "faf5aec7c6e0730177de99e3b409ed974e580a71",
+  "cli": "claude",
+  "cli_version": "2.1.309 (Claude Code)",
+  "model": "claude-opus-5-5",
+  "work_item": "WI-0002",
+  "requirements": [
+    "FR-0004.AC-1",
+    "FR-0004.AC-2",
+    "FR-0004.AC-3",
+    "FR-0004.AC-4",
+    "FR-0004.AC-5",
+    "FR-0004.AC-6",
+    "FR-0004.AC-7"
+  ],
+  "iteration": 1,
+  "mode": "acceptance",
+  "git": {
+    "repo": "/Users/Shared/Globuli-bf/repos/ShopStack/bf-web",
+    "branch": "feature/WI-0002-search-the-web-shop-s-product-list-as-yo",
+    "base_commit": "38105a3b229d27c7eebe0b62527c99dd94347366",
+    "head_before": "132266dd402aac5cd649130f0c69e7518e047376",
+    "head_after": "20930e325139a1a7196e51461dd3a088ff369d6f"
+  },
+  "started_at": "2026-12-14T20:22:42.813Z",
+  "ended_at": "2026-12-14T20:35:13.787Z",
+  "duration_s": 750.974,
+  "machine_load": {
+    "load_1m": 10.27,
+    "cpus": 14,
+    "free_disk_gb": 52.4,
+    "limit": 14,
+    "waited_s": 0,
+    "gave_up": false,
+    "over_limit": false,
+    "critical_path": true,
+    "yielded_s": 0,
+    "samples": 13,
+    "over_samples": 0,
+    "peak_1m": 11.91,
+    "mean_1m": 3.93
+  },
+  "exit": "completed",
+  "verdict": {
+    "status": "pass",
+    "summary": "All seven FR-0004 criteria pass in the browser on slot 1. AC-1, AC-6 and AC-7 used the seed catalog, restored through the API; AC-2 to AC-5 used served copies of the Examples' catalogs. 22 new E2E tests ran 3 times with retries off, 66 of 66 passed; the whole suite passed 24 of 24. Slot 1 started with a catalog-service image 8 hours old, without WI-0001's name, id sort, and a database left full by an earlier run: an environment issue, asked as a non-blocking question.",
+    "findings": [],
+    "questions": [
+      {
+        "audience": "maintainer",
+        "blocking": false,
+        "text": "Slot 1's stack ran a catalog-service image built 8 hours before this run, without WI-0001's name, id sort. Its database also held 437 products left by an earlier run, not the seed. Should Globuli rebuild images and reset volumes when it starts a slot's stack?",
+        "context": "The running catalog-service's /v3/api-docs says \"Sorted by name.\", but catalog-service.stack-1/src/main/java/com/shopfront/catalog/service/CatalogService.java:42 sorts by name, then id. The service returned id 2 at both place 200 and place 201 and never returned id 1, so /products showed 436 products. The web dropped the repeated id as it should. I restored the seed through PUT /api/products/{id}: ids 1-12 set back to the seed (their SKUs still read QA1-…), ids 13-437 set inactive. Later runs on slot 1 will find that data. Evidence: specs/WI-0002/qa/pass-1/FR-0004.AC-5-stack-catalog-service.txt.",
+        "options": [
+          "Rebuild images (docker compose up --build) and take volumes down between runs",
+          "Leave as is; Feature QA restores the data it needs through the API"
+        ],
+        "requirement_ref": "FR-0004.AC-5"
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "commit",
+        "ref": "8a932d7",
+        "description": "test(e2e): cover FR-0004.AC-1 to AC-7 for WI-0002"
+      },
+      {
+        "kind": "commit",
+        "ref": "20930e3",
+        "description": "test(qa): add Feature QA pass 1 evidence for WI-0002"
+      },
+      {
+        "kind": "test",
+        "ref": "e2e/products.spec.ts"
+      },
+      {
+        "kind": "test",
+        "ref": "e2e/product-search-catalogs.spec.ts"
+      },
+      {
+        "kind": "file",
+        "ref": "e2e/support/catalog-route.ts"
+      },
+      {
+        "kind": "report",
+        "ref": "/Users/gordan/.globuli-bf/runs/RUN-20261214T202154Z-feature-qa/out/report.md"
+      }
+    ],
+    "criteria": [
+      {
+        "ref": "FR-0004.AC-1",
+        "scope": "whole",
+        "verdict": "pass",
+        "cases": [
+          {
+            "case": "g, r, i typed one at a time: list narrows after each letter (10, 2, 2 rows)",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "No request to catalog-service while typing",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "Category and text combine (Grinders + hand → Hand grinder only)",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "Pressing Search or Enter changes nothing further",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "Escape shows the whole list again",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "The field's clear button (field emptied) shows the whole list again",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "Text that is only spaces shows the whole list",
+            "result": "pass",
+            "by": "browser"
+          }
+        ],
+        "tests": [
+          {
+            "file": "e2e/products.spec.ts",
+            "title": "g, r, i narrow the list after each letter without a request @FR-0004.AC-1 @smoke"
+          },
+          {
+            "file": "e2e/products.spec.ts",
+            "title": "Escape, the cleared field and spaces show the whole list again @FR-0004.AC-1"
+          },
+          {
+            "file": "e2e/products.spec.ts",
+            "title": "a picked category and the text combine @FR-0004.AC-1"
+          }
+        ],
+        "evidence": [
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-1-typed-gri.png",
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-1-category-and-text.png",
+          "specs/WI-0002/qa/pass-1/browser-checks.txt"
+        ],
+        "try": {
+          "path": "/products",
+          "as": "web-customer"
+        }
+      },
+      {
+        "ref": "FR-0004.AC-2",
+        "scope": "whole",
+        "verdict": "pass",
+        "cases": [
+          {
+            "case": "brewing → French press 8 cup, Paper filters (100), Pour-over dripper (category only)",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "burr → Electric grinder, Hand grinder (description only)",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "timer → Coffee scale",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "ethiopia → Filter beans 250g",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "v60 → Pour-over dripper (SKU only)",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "dripper → Pour-over dripper, Paper filters (100)",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "grinder → Electric grinder, Hand grinder, never the inactive one",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "pour dripper → Pour-over dripper, Paper filters (100)",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "pour glass → none",
+            "result": "pass",
+            "by": "browser"
+          }
+        ],
+        "tests": [
+          {
+            "file": "e2e/product-search-catalogs.spec.ts",
+            "title": "each text of the first table shows exactly its products @FR-0004.AC-2 @smoke"
+          }
+        ],
+        "evidence": [
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-2-grinder-no-inactive.png",
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-2-brewing-category-only.png",
+          "specs/WI-0002/qa/pass-1/browser-checks.txt"
+        ],
+        "try": {
+          "path": "/products",
+          "as": "web-customer"
+        }
+      },
+      {
+        "ref": "FR-0004.AC-3",
+        "scope": "whole",
+        "verdict": "pass",
+        "cases": [
+          {
+            "case": "ESPRESSO, éspresso, Espresso → Espresso beans 1kg",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "cevapi zacin → Ćevapi začin",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "duvec, ĐUVEČ → Đuveč",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "strukle → Sir s vrhnjem",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "káva → Kava",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "100% → 100% arabica",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "% and _ on Espresso beans 1kg; Robusta → none",
+            "result": "pass",
+            "by": "browser"
+          }
+        ],
+        "tests": [
+          {
+            "file": "e2e/product-search-catalogs.spec.ts",
+            "title": "second table, row group 1: Espresso beans 1kg @FR-0004.AC-3"
+          },
+          {
+            "file": "e2e/product-search-catalogs.spec.ts",
+            "title": "second table, row group 2: Ćevapi začin; Đuveč; Sir s vrhnjem; Kava @FR-0004.AC-3"
+          },
+          {
+            "file": "e2e/product-search-catalogs.spec.ts",
+            "title": "second table, row group 3: 100% arabica; Robusta @FR-0004.AC-3"
+          },
+          {
+            "file": "e2e/product-search-catalogs.spec.ts",
+            "title": "second table, row group 4: Espresso beans 1kg; Robusta @FR-0004.AC-3"
+          }
+        ],
+        "evidence": [
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-3-duvec-uppercase.png",
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-3-percent-literal.png",
+          "specs/WI-0002/qa/pass-1/browser-checks.txt"
+        ]
+      },
+      {
+        "ref": "FR-0004.AC-4",
+        "scope": "whole",
+        "verdict": "pass",
+        "cases": [
+          {
+            "case": "tea → Tea alpha, Tea uniform, Victor tea, Whisksteady, Xray, Yankee, Zulu in the Position order",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "Several words: rank by worst word, then by sum of places",
+            "result": "pass",
+            "by": "e2e"
+          }
+        ],
+        "tests": [
+          {
+            "file": "e2e/product-search-catalogs.spec.ts",
+            "title": "tea lists the third table in its Position order @FR-0004.AC-4"
+          },
+          {
+            "file": "e2e/product-search-catalogs.spec.ts",
+            "title": "with two words a product ranks by its worst word, then by the sum @FR-0004.AC-4"
+          }
+        ],
+        "evidence": [
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-4-tea-order.png",
+          "specs/WI-0002/qa/pass-1/browser-checks.txt",
+          "specs/WI-0002/qa/pass-1/e2e-runs.txt"
+        ]
+      },
+      {
+        "ref": "FR-0004.AC-5",
+        "scope": "part",
+        "verdict": "pass",
+        "note": "The web's part: loading every page (pageSize 200, at most 10 pages), dropping duplicate ids, the count and the cap notice. Checked against catalogs served in name, id order. Slot 1's catalog-service image lacked WI-0001's sort, so against it the shared name broke on the server side (FR-0004.AC-5-stack-catalog-service.txt).",
+        "cases": [
+          {
+            "case": "Browser /products: 437th and shared name found, count says 437, no product twice; 2,500 products show the 2,000-of-2,500 notice",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "Product sorting first added between page 1 and page 2: no product listed twice (web drops duplicate ids)",
+            "result": "pass",
+            "by": "browser"
+          }
+        ],
+        "tests": [
+          {
+            "file": "e2e/product-search-catalogs.spec.ts",
+            "title": "437 products: the 437th and the shared name are found, each product once @FR-0004.AC-5 @smoke"
+          },
+          {
+            "file": "e2e/product-search-catalogs.spec.ts",
+            "title": "2,500 products: 2,000 are searched and a notice says so @FR-0004.AC-5"
+          },
+          {
+            "file": "e2e/product-search-catalogs.spec.ts",
+            "title": "a product sorting first, added after page 0 is answered, lists no product twice @FR-0004.AC-5"
+          }
+        ],
+        "evidence": [
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-5-437-shared-name.png",
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-5-2500-cap-notice.png",
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-5-insertion-no-duplicate.png",
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-5-stack-catalog-service.txt",
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-5-stale-catalog-service-shared-name.png"
+        ]
+      },
+      {
+        "ref": "FR-0004.AC-6",
+        "scope": "whole",
+        "verdict": "pass",
+        "cases": [
+          {
+            "case": "Each row shows the description under the name in smaller, muted text",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "Tamper 58mm (no description) shows no empty line",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "Count line has role status, polite live region; whole list '11 products'",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "brewing → '3 of 11 products'",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "Numbers with a thousands separator ('1,250 products')",
+            "result": "pass",
+            "by": "e2e"
+          },
+          {
+            "case": "xyz → 'No product matches “xyz”.'",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "Coffee + hand → 'No product in “Coffee” matches “hand”.'",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "The field keeps the typed text",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "grinder typed 50 ms apart: status changes once, to the grinder count, ≥500 ms after the last letter, while the list narrows after every letter",
+            "result": "pass",
+            "by": "browser"
+          }
+        ],
+        "tests": [
+          {
+            "file": "e2e/products.spec.ts",
+            "title": "descriptions under the names, counts and no-match messages @FR-0004.AC-6 @smoke"
+          },
+          {
+            "file": "e2e/products.spec.ts",
+            "title": "the count line changes once, 500 ms after the last letter @FR-0004.AC-6"
+          },
+          {
+            "file": "e2e/product-search-catalogs.spec.ts",
+            "title": "1,250 products are counted as 1,250 @FR-0004.AC-6"
+          }
+        ],
+        "evidence": [
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-6-whole-list-descriptions.png",
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-6-brewing-count.png",
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-6-no-match-xyz.png",
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-6-coffee-hand.png",
+          "specs/WI-0002/qa/pass-1/browser-checks.txt"
+        ],
+        "try": {
+          "path": "/products",
+          "as": "web-customer"
+        }
+      },
+      {
+        "ref": "FR-0004.AC-7",
+        "scope": "whole",
+        "verdict": "pass",
+        "cases": [
+          {
+            "case": "Throttled load: field takes 'burr' while loading; on arrival only Electric grinder, Hand grinder",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "Products HTTP 500: server's message shown, field stays, no console error",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "Network failure: 'Could not load products.', field stays, no console error",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "Categories 500: whole list shown and the notice 'Category names can't be searched right now.'",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "Categories 500: burr finds Electric grinder and Hand grinder by description",
+            "result": "pass",
+            "by": "browser"
+          },
+          {
+            "case": "Categories 500: brewing finds no product, notice still shown",
+            "result": "pass",
+            "by": "browser"
+          }
+        ],
+        "tests": [
+          {
+            "file": "e2e/products.spec.ts",
+            "title": "burr typed while the list loads applies when it arrives @FR-0004.AC-7 @smoke"
+          },
+          {
+            "file": "e2e/products.spec.ts",
+            "title": "an HTTP 500 shows the server message and keeps the field @FR-0004.AC-7"
+          },
+          {
+            "file": "e2e/products.spec.ts",
+            "title": "a network failure says the products could not be loaded @FR-0004.AC-7"
+          },
+          {
+            "file": "e2e/products.spec.ts",
+            "title": "categories failing: whole list, a notice, descriptions still searched @FR-0004.AC-7"
+          }
+        ],
+        "evidence": [
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-7-typed-while-loading.png",
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-7-burr-on-arrival.png",
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-7-http-500.png",
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-7-network-failure.png",
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-7-categories-500-burr.png",
+          "specs/WI-0002/qa/pass-1/FR-0004.AC-7-categories-500-brewing.png"
+        ],
+        "try": {
+          "path": "/products",
+          "as": "web-customer"
+        }
+      }
+    ]
+  },
+  "verdict_criteria": [
+    {
+      "ref": "FR-0004.AC-1",
+      "scope": "whole"
+    },
+    {
+      "ref": "FR-0004.AC-2",
+      "scope": "whole"
+    },
+    {
+      "ref": "FR-0004.AC-3",
+      "scope": "whole"
+    },
+    {
+      "ref": "FR-0004.AC-4",
+      "scope": "whole"
+    },
+    {
+      "ref": "FR-0004.AC-5",
+      "scope": "part",
+      "received": [
+        {
+          "case": "Browser /products: 437th and shared name found, count says 437, no product twice; 2,500 products show the 2,000-of-2,500 notice",
+          "by": "WI-0001"
+        },
+        {
+          "case": "Product sorting first added between page 1 and page 2: no product listed twice (web drops duplicate ids)",
+          "by": "WI-0001"
+        }
+      ]
+    },
+    {
+      "ref": "FR-0004.AC-6",
+      "scope": "whole"
+    },
+    {
+      "ref": "FR-0004.AC-7",
+      "scope": "whole"
+    }
+  ],
+  "checks": [],
+  "usage": {
+    "input_tokens": 206,
+    "output_tokens": 77318,
+    "cache_read_tokens": 14958603,
+    "cache_write_tokens": 212666,
+    "tool_calls": null,
+    "cost_usd_estimate": 6.2402326,
+    "session_cost_usd": 6.2402326
+  },
+  "output_cap_stops": 0,
+  "report_path": "report.md",
+  "transcript_local_path": "/Users/gordan/.globuli-bf/transcripts/RUN-20261214T202154Z-feature-qa.jsonl"
+}
